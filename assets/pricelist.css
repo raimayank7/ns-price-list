@@ -1,0 +1,67 @@
+/* price-list.niveshsahayak.in (byof-pricelist, 28 Nov 2026): drop zone, check step, the cut pages (table and catalogue cards). The sheet is paper:
+   always white with dark text, also in dark mode. Earlier .prl-* rules (head, table) are in gsttools.css. */
+.prl-drop{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;border:2px dashed var(--line);border-radius:var(--r);padding:22px 14px;margin:10px 0;background:var(--surface-2,transparent)}
+.prl-drop.on{border-color:var(--brand,#0C5F57);background:color-mix(in srgb,var(--brand,#0C5F57) 8%,transparent)}
+.prl-drop b{font-size:1.05rem}.prl-drop span{font-size:.88rem;color:var(--muted,#555)}
+.prl-busy{font-weight:600}
+.prl-src{margin:10px 0 4px;font-size:.92rem}
+.prl-how ul{margin:6px 0 0;padding-inline-start:1.2em;font-size:.9rem}.prl-how li{margin:4px 0}
+.prl-safe{font-size:.85rem}
+.prl-mapg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:4px 12px}
+.prl-mapg select{width:100%}
+.prl-skip ul{max-height:220px;overflow:auto;margin:6px 0;padding-inline-start:1.2em;font-size:.88rem}
+.prl-cols{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:420px){.prl-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* the pages (also inside the PDF): fixed paper size, the inside grows down, footer at the bottom */
+.prl-paper[aria-label]{padding:10px;background:#e8ecef;overflow:hidden}
+.prl-pages{display:flex;flex-direction:column;align-items:center;gap:12px}
+.prl-pg{box-sizing:border-box;background:#fff;color:#111;display:flex;flex-direction:column;box-shadow:0 1px 4px rgba(0,0,0,.18);overflow:hidden;direction:ltr;font-family:var(--font,system-ui,sans-serif);flex:none}
+.prl-pin{flex:1 1 auto;min-height:0}
+.prl-pfoot{display:flex;justify-content:space-between;gap:10px;font-size:8.5pt;color:#555;border-top:1px solid #ccc;padding-top:4px;margin-top:6px}
+.prl-pg .prl-cl,.prl-measure .prl-cl{margin:6px 0 0;font-size:8pt}
+.prl-run{display:flex;justify-content:space-between;gap:10px;font-size:9pt;border-bottom:1.5px solid #111;padding-bottom:4px;margin-bottom:6px}
+.prl-pg .prl-head,.prl-measure .prl-head{font-size:9.5pt}
+.prl-logo{display:block;max-height:16mm;max-width:40mm;margin-bottom:4px}
+.prl-pg .prl-tbl,.prl-measure .prl-tbl{font-size:9pt}
+.prl-pp-a5 .prl-tbl,.prl-pp-a5 .prl-card{font-size:8pt}
+.prl-pg .prl-tbl th,.prl-pg .prl-tbl td,.prl-measure .prl-tbl td,.prl-measure .prl-tbl th{padding:3px 5px}
+.prl-tbl td small.prl-cd{display:block;color:#555;font-size:.85em}
+.prl-tbl .pi{width:11mm;padding:2px!important}
+.prl-timg{display:block;width:10mm;height:10mm;object-fit:contain}
+.prl-grp small{font-weight:400;color:#555}
+.prl-empty{color:#555}
+/* catalogue cards: a fixed card height so pages break between whole rows of cards */
+.prl-crow{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:3mm;margin:0 0 3mm}
+.prl-card{border:1px solid #bbb;border-radius:2mm;padding:2.5mm;display:flex;flex-direction:column;gap:1mm;font-size:9pt;line-height:1.3;break-inside:avoid;min-width:0}
+.prl-cimg{display:block;width:100%;height:30mm;object-fit:contain;background:#fafafa;border-radius:1mm}
+.prl-pp-a5 .prl-cimg{height:24mm}
+.prl-noimg{display:flex;align-items:center;justify-content:center;font-size:16pt;font-weight:700;color:#9aa5ad;background:#f1f4f6}
+.prl-cn{font-size:1.02em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.prl-cd{color:#555;font-size:.88em;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.prl-cm{color:#444;font-size:.86em}
+.prl-cp{display:flex;justify-content:space-between;gap:6px;border-top:1px dotted #ccc;padding-top:.6mm}.prl-cp i{font-style:normal;color:#555;font-size:.88em}.prl-cp b{font-variant-numeric:tabular-nums}
+.prl-gh{font-size:11pt;margin:1mm 0 2mm;padding:1mm 2mm;background:#f1f5f9;border-inline-start:3px solid #0C5F57;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.prl-gh small{font-weight:400;color:#555}
+/* cover */
+.prl-cover{display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center;min-height:100%;gap:4mm;padding:10mm 0}
+.prl-clogo{max-height:28mm;max-width:70mm}
+.prl-cbiz{font-size:22pt;font-weight:800;margin:0}
+.prl-caddr{font-size:11pt;color:#333;margin:0;line-height:1.45}
+.prl-ctitle{font-size:28pt!important;margin:8mm 0 0!important;border-top:2px solid #111;border-bottom:2px solid #111;padding:3mm 10mm}
+.prl-cvalid{font-size:12pt;margin:0}.prl-ccount{font-size:10pt;color:#555;margin:0}
+.prl-toc{margin-top:8mm;min-width:60%;text-align:start;font-size:10.5pt}.prl-toc b{display:block;margin-bottom:2mm}
+.prl-toc span{display:flex;gap:4mm;border-bottom:1px dotted #bbb;padding:1mm 0}.prl-toc i{font-style:normal;flex:1}.prl-toc em{font-style:normal;color:#444}
+
+@media print{
+  .prl-paper[aria-label]{padding:0!important;background:none!important;overflow:visible!important}
+  .prl-pages{display:block!important;zoom:1!important;gap:0}
+  .prl-pg{box-shadow:none!important;break-after:page;page-break-after:always;margin:0!important}
+  .prl-pg:last-child{break-after:auto;page-break-after:auto}
+  .prl-cimg,.prl-noimg,.prl-grp td,.prl-tbl th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+.prl-file{position:absolute!important;width:1px!important;height:1px!important;opacity:0;overflow:hidden;clip-path:inset(50%)}
+.prl-toc2{column-count:2;column-gap:8mm;font-size:9pt}.prl-toc2 b{column-span:all}.prl-toc2 span{break-inside:avoid}
+.prl-toc3{column-count:3;font-size:8pt;margin-top:4mm}
+.prl-pp-a5 .prl-cover{gap:2.5mm;padding:4mm 0}.prl-pp-a5 .prl-cbiz{font-size:16pt}.prl-pp-a5 .prl-ctitle{font-size:20pt!important;margin-top:4mm!important}.prl-pp-a5 .prl-toc{margin-top:4mm}
+.prl-pp-a5 .prl-toc2{column-count:2;font-size:8pt}
